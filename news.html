@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Stay updated with the latest news, announcements, and insights from Ocean Datacores Technologies. Industry trends, company updates, and technology articles.">
+    <meta name="keywords"
+        content="Ocean Datacores News, Technology Blog, Data Engineering Updates, AI News, Company Announcements">
+    <meta name="author" content="Ocean Datacores Technologies Private Limited">
+
+    <title>News & Updates | Ocean Datacores Technologies</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/logo.png">
+
+    <style>
+        .news-filters {
+            display: flex;
+            gap: var(--space-3);
+            flex-wrap: wrap;
+            margin-bottom: var(--space-10);
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: var(--space-2) var(--space-5);
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: var(--text-sm);
+            color: var(--neutral-600);
+            background: var(--white);
+            border: 2px solid var(--neutral-200);
+            transition: all var(--transition-fast);
+            cursor: pointer;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--accent-gradient);
+            color: var(--white);
+            border-color: var(--secondary-400);
+        }
+
+        .featured-news {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--space-8);
+            margin-bottom: var(--space-12);
+        }
+
+        .featured-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition-base);
+            border: 1px solid var(--neutral-200);
+        }
+
+        .featured-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .featured-card .news-image {
+            height: 350px;
+        }
+
+        .featured-card .news-content {
+            padding: var(--space-8);
+        }
+
+        .featured-card h3 {
+            font-size: var(--text-2xl);
+        }
+
+        .featured-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-6);
+        }
+
+        .sidebar-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-base);
+            border: 1px solid var(--neutral-200);
+            display: flex;
+            gap: var(--space-4);
+        }
+
+        .sidebar-card:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .sidebar-card .news-image {
+            width: 120px;
+            height: 120px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-card .news-content {
+            padding: var(--space-4);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .sidebar-card h4 {
+            font-size: var(--text-base);
+            margin-bottom: var(--space-2);
+            color: var(--primary-800);
+            line-height: 1.4;
+        }
+
+        .sidebar-card .news-date {
+            font-size: var(--text-xs);
+            margin-bottom: 0;
+        }
+
+        .newsletter-section {
+            background: linear-gradient(135deg, var(--primary-800) 0%, var(--primary-600) 100%);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-12);
+            text-align: center;
+            margin-top: var(--space-12);
+        }
+
+        .newsletter-section h3 {
+            color: var(--white);
+            margin-bottom: var(--space-3);
+        }
+
+        .newsletter-section p {
+            color: var(--neutral-300);
+            margin-bottom: var(--space-6);
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: var(--space-3);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form input {
+            flex: 1;
+            padding: var(--space-4);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-lg);
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            font-size: var(--text-base);
+        }
+
+        .newsletter-form input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--secondary-400);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        @media (max-width: 991px) {
+            .featured-news {
+                grid-template-columns: 1fr;
+            }
+
+            .featured-sidebar {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .sidebar-card {
+                flex: 1 1 300px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .sidebar-card {
+                flex-direction: column;
+            }
+
+            .sidebar-card .news-image {
+                width: 100%;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <img src="assets/images/logo.png" alt="Ocean Datacores Technologies" class="nav-logo-img">
+                <span class="nav-logo-text">OCEAN<span>Datacores Technologies</span></span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="news.html" class="nav-link active">News</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="contact.html" class="btn btn-primary btn-sm">Get Started</a></li>
+            </ul>
+
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span class="breadcrumb-current">News & Updates</span>
+            </div>
+            <h1>News & Updates</h1>
+            <p>Stay informed about our latest projects, industry insights, and company announcements.</p>
+        </div>
+    </header>
+
+    <!-- News Section -->
+    <section class="section">
+        <div class="container">
+            <!-- Filters -->
+            <div class="news-filters animate-on-scroll">
+                <button class="filter-btn active" data-filter="all">All Updates</button>
+                <button class="filter-btn" data-filter="company">Company News</button>
+                <button class="filter-btn" data-filter="tech">Technology</button>
+                <button class="filter-btn" data-filter="insights">Insights</button>
+                <button class="filter-btn" data-filter="achievements">Achievements</button>
+            </div>
+
+            <!-- Featured News -->
+            <div class="featured-news animate-on-scroll">
+                <article class="featured-card">
+                    <div class="news-image">
+                        <div
+                            style="width: 100%; height: 100%; background: linear-gradient(135deg, #0A2463 0%, #00B4D8 100%); display: flex; align-items: center; justify-content: center;">
+                            <span style="font-size: 80px;">🚀</span>
+                        </div>
+                        <span class="news-category">Company News</span>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">January 10, 2025</span>
+                        <h3>Ocean Datacores Expands AI Capabilities with New Research Partnership</h3>
+                        <p>We're excited to announce our strategic partnership with leading research institutions to
+                            advance our AI and machine learning capabilities. This collaboration will enable us to bring
+                            cutting-edge AI solutions to our clients across industries.</p>
+                        <a href="#" class="news-link">Read More →</a>
+                    </div>
+                </article>
+
+                <div class="featured-sidebar">
+                    <article class="sidebar-card">
+                        <div class="news-image">
+                            <div
+                                style="width: 100%; height: 100%; background: linear-gradient(135deg, #003566 0%, #0096C7 100%); display: flex; align-items: center; justify-content: center;">
+                                <span style="font-size: 40px;">📊</span>
+                            </div>
+                        </div>
+                        <div class="news-content">
+                            <span class="news-date">January 5, 2025</span>
+                            <h4>Best Practices for Building Scalable Data Pipelines in 2025</h4>
+                        </div>
+                    </article>
+
+                    <article class="sidebar-card">
+                        <div class="news-image">
+                            <div
+                                style="width: 100%; height: 100%; background: linear-gradient(135deg, #002855 0%, #48CAE4 100%); display: flex; align-items: center; justify-content: center;">
+                                <span style="font-size: 40px;">🏆</span>
+                            </div>
+                        </div>
+                        <div class="news-content">
+                            <span class="news-date">December 28, 2024</span>
+                            <h4>Ocean Datacores Recognized as Top AI Solutions Provider</h4>
+                        </div>
+                    </article>
+
+                    <article class="sidebar-card">
+                        <div class="news-image">
+                            <div
+                                style="width: 100%; height: 100%; background: linear-gradient(135deg, #001845 0%, #00B4D8 100%); display: flex; align-items: center; justify-content: center;">
+                                <span style="font-size: 40px;">💡</span>
+                            </div>
+                        </div>
+                        <div class="news-content">
+                            <span class="news-date">December 20, 2024</span>
+                            <h4>The Future of Enterprise AI: Trends to Watch</h4>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <!-- News Grid -->
+            <div class="news-grid">
+                <article class="news-card animate-on-scroll delay-1">
+                    <div class="news-image">
+                        <div
+                            style="width: 100%; height: 100%; background: linear-gradient(135deg, #0A2463 0%, #3B5998 100%); display: flex; align-items: center; justify-content: center;">
+                            <span style="font-size: 60px;">🤖</span>
+                        </div>
+                        <span class="news-category">Technology</span>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">December 15, 2024</span>
+                        <h3>Implementing RAG Systems for Enterprise Applications</h3>
+                        <p>A deep dive into how Retrieval-Augmented Generation is transforming enterprise knowledge
+                            management and AI assistants.</p>
+                        <a href="#" class="news-link">Read More →</a>
+                    </div>
+                </article>
+
+                <article class="news-card animate-on-scroll delay-2">
+                    <div class="news-image">
+                        <div
+                            style="width: 100%; height: 100%; background: linear-gradient(135deg, #003566 0%, #00B4D8 100%); display: flex; align-items: center; justify-content: center;">
+                            <span style="font-size: 60px;">☁️</span>
+                        </div>
+                        <span class="news-category">Insights</span>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">December 8, 2024</span>
+                        <h3>Cloud-Native Data Architecture: A Modern Approach</h3>
+                        <p>Exploring the benefits and best practices of building data platforms on cloud-native
+                            technologies.</p>
+                        <a href="#" class="news-link">Read More →</a>
+                    </div>
+                </article>
+
+                <article class="news-card animate-on-scroll delay-3">
+                    <div class="news-image">
+                        <div
+                            style="width: 100%; height: 100%; background: linear-gradient(135deg, #002855 0%, #0096C7 100%); display: flex; align-items: center; justify-content: center;">
+                            <span style="font-size: 60px;">🎉</span>
+                        </div>
+                        <span class="news-category">Achievements</span>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">November 30, 2024</span>
+                        <h3>Celebrating 50+ Successful Project Deliveries</h3>
+                        <p>A milestone that reflects our commitment to excellence and partner success across diverse
+                            industries.</p>
+                        <a href="#" class="news-link">Read More →</a>
+                    </div>
+                </article>
+
+                <article class="news-card animate-on-scroll delay-1">
+                    <div class="news-image">
+                        <div
+                            style="width: 100%; height: 100%; background: linear-gradient(135deg, #001845 0%, #48CAE4 100%); display: flex; align-items: center; justify-content: center;">
+                            <span style="font-size: 60px;">🔐</span>
+                        </div>
+                        <span class="news-category">Technology</span>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">November 22, 2024</span>
+                        <h3>Data Security Best Practices for AI Systems</h3>
+                        <p>Essential security considerations when deploying machine learning models in production
+                            environments.</p>
+                        <a href="#" class="news-link">Read More →</a>
+                    </div>
+                </article>
+
+                <article class="news-card animate-on-scroll delay-2">
+                    <div class="news-image">
+                        <div
+                            style="width: 100%; height: 100%; background: linear-gradient(135deg, #0A2463 0%, #00B4D8 100%); display: flex; align-items: center; justify-content: center;">
+                            <span style="font-size: 60px;">📈</span>
+                        </div>
+                        <span class="news-category">Insights</span>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">November 15, 2024</span>
+                        <h3>Measuring ROI on Data Engineering Initiatives</h3>
+                        <p>How to quantify the business value of your data infrastructure investments.</p>
+                        <a href="#" class="news-link">Read More →</a>
+                    </div>
+                </article>
+
+                <article class="news-card animate-on-scroll delay-3">
+                    <div class="news-image">
+                        <div
+                            style="width: 100%; height: 100%; background: linear-gradient(135deg, #003566 0%, #0096C7 100%); display: flex; align-items: center; justify-content: center;">
+                            <span style="font-size: 60px;">🌐</span>
+                        </div>
+                        <span class="news-category">Company News</span>
+                    </div>
+                    <div class="news-content">
+                        <span class="news-date">November 8, 2024</span>
+                        <h3>Ocean Datacores Opens New Development Center</h3>
+                        <p>Expanding our presence to better serve clients with enhanced capacity and local expertise.
+                        </p>
+                        <a href="#" class="news-link">Read More →</a>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="newsletter-section animate-on-scroll">
+                <h3>Stay Updated</h3>
+                <p>Subscribe to our newsletter for the latest insights, news, and technology updates.</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="assets/images/logo.png" alt="Ocean Datacores Technologies" class="footer-logo-img">
+                    </div>
+                    <p>Empowering businesses through innovative technology solutions in Data Engineering, AI, and
+                        Software Development.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+                        <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+                        <a href="#" class="social-link" aria-label="GitHub">⌘</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="index.html" class="footer-link">Home</a>
+                        <a href="about.html" class="footer-link">About Us</a>
+                        <a href="services.html" class="footer-link">Services</a>
+                        <a href="news.html" class="footer-link">News</a>
+                        <a href="contact.html" class="footer-link">Contact</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <div class="footer-links">
+                        <a href="services.html" class="footer-link">Data Engineering</a>
+                        <a href="services.html" class="footer-link">Artificial Intelligence</a>
+                        <a href="services.html" class="footer-link">Software Development</a>
+                        <a href="services.html" class="footer-link">Cloud Solutions</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <div class="footer-links">
+                        <span class="footer-link">📧 info@oceansystems.in</span>
+                        <span class="footer-link">📞 +91 9172876054</span>
+                        <span class="footer-link">📍 Office 145, Golden City Centre, Near Prozone Mall, Chhatrapati
+                            Sambhajinagar</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    © 2025 Ocean Datacores Technologies Private Limited. All rights reserved.
+                </div>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script>
+        // News filter functionality
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                // Filter logic would go here for a real implementation
+            });
+        });
+    </script>
+</body>
+
+</html>

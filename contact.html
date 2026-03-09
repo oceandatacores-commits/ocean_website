@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Contact Ocean Datacores Technologies for Data Engineering, AI, and Software Development solutions. Get in touch for project inquiries and consultations.">
+    <meta name="keywords"
+        content="Contact Ocean Datacores, Technology Consultation, Project Inquiry, Data Engineering Contact, AI Solutions Contact">
+    <meta name="author" content="Ocean Datacores Technologies Private Limited">
+
+    <title>Contact Us | Ocean Datacores Technologies</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/logo.png">
+
+    <style>
+        .contact-hero {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            margin-bottom: var(--space-12);
+            padding: var(--space-8);
+            background: linear-gradient(135deg, var(--secondary-100) 0%, var(--secondary-200) 100%);
+            border-radius: var(--radius-2xl);
+        }
+
+        .contact-hero-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--accent-gradient);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            flex-shrink: 0;
+        }
+
+        .contact-hero-content h3 {
+            color: var(--primary-800);
+            margin-bottom: var(--space-2);
+        }
+
+        .contact-hero-content p {
+            color: var(--neutral-600);
+            margin-bottom: 0;
+        }
+
+        .contact-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-6);
+            margin-bottom: var(--space-16);
+        }
+
+        .contact-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: var(--space-8);
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--neutral-200);
+            transition: all var(--transition-base);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--secondary-300);
+        }
+
+        .contact-card-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--secondary-100) 0%, var(--secondary-200) 100%);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-5);
+            font-size: 30px;
+            transition: all var(--transition-base);
+        }
+
+        .contact-card:hover .contact-card-icon {
+            background: var(--accent-gradient);
+            transform: scale(1.1);
+        }
+
+        .contact-card h4 {
+            margin-bottom: var(--space-3);
+            color: var(--primary-800);
+        }
+
+        .contact-card p {
+            color: var(--neutral-600);
+            margin-bottom: 0;
+        }
+
+        .contact-card a {
+            color: var(--secondary-500);
+            font-weight: 600;
+        }
+
+        .map-container {
+            margin-top: var(--space-12);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .map-placeholder {
+            height: 350px;
+            background: linear-gradient(135deg, var(--primary-700) 0%, var(--primary-900) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: var(--space-4);
+        }
+
+        .map-placeholder span {
+            color: var(--white);
+            font-size: var(--text-lg);
+        }
+
+        .form-success {
+            display: none;
+            text-align: center;
+            padding: var(--space-12);
+        }
+
+        .form-success.show {
+            display: block;
+        }
+
+        .form-success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-6);
+            font-size: 40px;
+            color: white;
+        }
+
+        .office-hours {
+            background: var(--neutral-100);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+            margin-top: var(--space-8);
+        }
+
+        .office-hours h4 {
+            margin-bottom: var(--space-4);
+            color: var(--primary-800);
+        }
+
+        .hours-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+        }
+
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: var(--text-sm);
+        }
+
+        .hours-item span:first-child {
+            color: var(--neutral-600);
+        }
+
+        .hours-item span:last-child {
+            font-weight: 600;
+            color: var(--primary-800);
+        }
+
+        @media (max-width: 991px) {
+            .contact-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .contact-hero {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <img src="assets/images/logo.png" alt="Ocean Datacores Technologies" class="nav-logo-img">
+                <span class="nav-logo-text">OCEAN<span>Datacores Technologies</span></span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="news.html" class="nav-link">News</a></li>
+                <li><a href="contact.html" class="nav-link active">Contact</a></li>
+                <li><a href="contact.html" class="btn btn-primary btn-sm">Get Started</a></li>
+            </ul>
+
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span class="breadcrumb-current">Contact Us</span>
+            </div>
+            <h1>Get in Touch</h1>
+            <p>Have a project in mind? Let's discuss how we can help bring your vision to life.</p>
+        </div>
+    </header>
+
+    <!-- Contact Section -->
+    <section class="section">
+        <div class="container">
+            <!-- Quick Contact Cards -->
+            <div class="contact-cards animate-on-scroll">
+                <div class="contact-card">
+                    <div class="contact-card-icon">📧</div>
+                    <h4>Email Us</h4>
+                    <p>For general inquiries and project discussions</p>
+                    <a href="mailto:info@oceansystems.in">info@oceansystems.in</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-card-icon">📞</div>
+                    <h4>Call Us</h4>
+                    <p>Speak directly with our team</p>
+                    <a href="tel:+919172876054">+91 9172876054</a>
+                </div>
+
+                <div class="contact-card">
+                    <div class="contact-card-icon">📍</div>
+                    <h4>Visit Us</h4>
+                    <p>Our headquarters location</p>
+                    <span style="color: var(--secondary-500); font-weight: 600;">Office 145, Golden City Centre, Near
+                        Prozone Mall, Chhatrapati Sambhajinagar</span>
+                </div>
+            </div>
+
+            <!-- Contact Form & Info -->
+            <div class="contact-grid">
+                <div class="contact-info animate-on-scroll">
+                    <span class="section-label">Let's Connect</span>
+                    <h2>We'd Love to Hear From You</h2>
+                    <p>Whether you have a question about our services, want to discuss a potential project, or just want
+                        to say hello, we're here to help. Fill out the form and our team will get back to you within 24
+                        hours.</p>
+
+                    <div class="contact-hero">
+                        <div class="contact-hero-icon">💬</div>
+                        <div class="contact-hero-content">
+                            <h3>Free Consultation</h3>
+                            <p>Book a free 30-minute consultation to discuss your project requirements and how we can
+                                help.</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">📧</div>
+                            <div class="contact-item-content">
+                                <h4>Email</h4>
+                                <p>info@oceansystems.in</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <div class="contact-item-content">
+                                <h4>Phone</h4>
+                                <p>+91 9172876054</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div class="contact-item-content">
+                                <h4>Location</h4>
+                                <p>Office 145, Golden City Centre, Near Prozone Mall, Chhatrapati Sambhajinagar</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="office-hours">
+                        <h4>🕐 Business Hours</h4>
+                        <div class="hours-list">
+                            <div class="hours-item">
+                                <span>Monday - Friday</span>
+                                <span>9:00 AM - 6:00 PM IST</span>
+                            </div>
+                            <div class="hours-item">
+                                <span>Saturday</span>
+                                <span>10:00 AM - 2:00 PM IST</span>
+                            </div>
+                            <div class="hours-item">
+                                <span>Sunday</span>
+                                <span>Closed</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form animate-on-scroll delay-2" id="contact-form-container">
+                    <form id="contact-form">
+                        <h3 style="margin-bottom: var(--space-6); color: var(--primary-800);">Send us a Message</h3>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Full Name *</label>
+                                <input type="text" id="name" name="name" class="form-control" placeholder="John Doe"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" class="form-control"
+                                    placeholder="john@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" class="form-control"
+                                    placeholder="+91 XXXXX XXXXX">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="company">Company Name</label>
+                                <input type="text" id="company" name="company" class="form-control"
+                                    placeholder="Your Company">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject *</label>
+                            <select id="subject" name="subject" class="form-control" required>
+                                <option value="">Select a topic</option>
+                                <option value="data-engineering">Data Engineering Services</option>
+                                <option value="ai-ml">AI/ML Solutions</option>
+                                <option value="software-dev">Software Development</option>
+                                <option value="consultation">General Consultation</option>
+                                <option value="partnership">Partnership Inquiry</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message *</label>
+                            <textarea id="message" name="message" class="form-control"
+                                placeholder="Tell us about your project or inquiry..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label
+                                style="display: flex; align-items: flex-start; gap: var(--space-3); cursor: pointer;">
+                                <input type="checkbox" style="margin-top: 4px;" required>
+                                <span style="font-size: var(--text-sm); color: var(--neutral-600);">I agree to the <a
+                                        href="#">Privacy Policy</a> and consent to being contacted regarding my
+                                    inquiry.</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+                            Send Message
+                        </button>
+                    </form>
+
+                    <div class="form-success" id="form-success">
+                        <div class="form-success-icon">✓</div>
+                        <h3 style="color: var(--primary-800); margin-bottom: var(--space-4);">Message Sent Successfully!
+                        </h3>
+                        <p>Thank you for reaching out. Our team will review your message and get back to you within 24
+                            hours.</p>
+                        <button class="btn btn-outline"
+                            onclick="document.getElementById('contact-form').reset(); document.getElementById('form-success').classList.remove('show'); document.getElementById('contact-form').style.display = 'block';">
+                            Send Another Message
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map Placeholder -->
+            <div class="map-container animate-on-scroll">
+                <div class="map-placeholder">
+                    <span style="font-size: 60px;">🗺️</span>
+                    <span>Our Location</span>
+                    <span style="font-size: var(--text-sm); color: var(--neutral-300);">Office 145, Golden City Centre,
+                        Near Prozone Mall, Chhatrapati Sambhajinagar</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content animate-on-scroll">
+                <h2>Ready to Start Your Project?</h2>
+                <p>Let's discuss how Ocean Datacores can help transform your business with data and AI.</p>
+                <a href="services.html" class="btn btn-secondary btn-lg">Explore Our Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="assets/images/logo.png" alt="Ocean Datacores Technologies" class="footer-logo-img">
+                    </div>
+                    <p>Empowering businesses through innovative technology solutions in Data Engineering, AI, and
+                        Software Development.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+                        <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+                        <a href="#" class="social-link" aria-label="GitHub">⌘</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="index.html" class="footer-link">Home</a>
+                        <a href="about.html" class="footer-link">About Us</a>
+                        <a href="services.html" class="footer-link">Services</a>
+                        <a href="news.html" class="footer-link">News</a>
+                        <a href="contact.html" class="footer-link">Contact</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <div class="footer-links">
+                        <a href="services.html" class="footer-link">Data Engineering</a>
+                        <a href="services.html" class="footer-link">Artificial Intelligence</a>
+                        <a href="services.html" class="footer-link">Software Development</a>
+                        <a href="services.html" class="footer-link">Cloud Solutions</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <div class="footer-links">
+                        <span class="footer-link">📧 info@oceansystems.in</span>
+                        <span class="footer-link">📞 +91 9172876054</span>
+                        <span class="footer-link">📍 Office 145, Golden City Centre, Near Prozone Mall, Chhatrapati
+                            Sambhajinagar</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    © 2025 Ocean Datacores Technologies Private Limited. All rights reserved.
+                </div>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Explore Ocean Datacores' comprehensive services in Data Engineering, Artificial Intelligence, and custom Software Development. Solutions tailored to your business needs.">
+    <meta name="keywords"
+        content="Data Engineering Services, AI Solutions, Software Development, Machine Learning, Cloud Solutions, ETL Development">
+    <meta name="author" content="Ocean Datacores Technologies Private Limited">
+
+    <title>Services | Ocean Datacores Technologies</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/logo.png">
+
+    <style>
+        .service-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-12);
+            align-items: center;
+            padding: var(--space-12) 0;
+            border-bottom: 1px solid var(--neutral-200);
+        }
+
+        .service-detail:last-child {
+            border-bottom: none;
+        }
+
+        .service-detail:nth-child(even) {
+            direction: rtl;
+        }
+
+        .service-detail:nth-child(even)>* {
+            direction: ltr;
+        }
+
+        .service-detail-content h3 {
+            font-size: var(--text-3xl);
+            margin-bottom: var(--space-4);
+            color: var(--primary-800);
+        }
+
+        .service-detail-content p {
+            font-size: var(--text-lg);
+            margin-bottom: var(--space-6);
+        }
+
+        .service-detail-visual {
+            background: linear-gradient(135deg, var(--primary-700) 0%, var(--secondary-500) 100%);
+            border-radius: var(--radius-2xl);
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-3);
+            margin-top: var(--space-6);
+        }
+
+        .tech-tag {
+            background: var(--secondary-100);
+            color: var(--secondary-500);
+            padding: var(--space-2) var(--space-4);
+            border-radius: var(--radius-full);
+            font-size: var(--text-sm);
+            font-weight: 600;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-6);
+            margin-top: var(--space-12);
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+        }
+
+        .process-step::after {
+            content: '→';
+            position: absolute;
+            right: -20px;
+            top: 35px;
+            color: var(--secondary-400);
+            font-size: var(--text-2xl);
+        }
+
+        .process-step:last-child::after {
+            display: none;
+        }
+
+        .process-number {
+            width: 70px;
+            height: 70px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-4);
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            color: white;
+        }
+
+        .process-step h4 {
+            margin-bottom: var(--space-2);
+            color: var(--primary-800);
+        }
+
+        .process-step p {
+            font-size: var(--text-sm);
+            color: var(--neutral-600);
+        }
+
+        @media (max-width: 991px) {
+            .service-detail {
+                grid-template-columns: 1fr;
+            }
+
+            .service-detail:nth-child(even) {
+                direction: ltr;
+            }
+
+            .process-steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-step:nth-child(2)::after {
+                display: none;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+
+            .process-step::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <img src="assets/images/logo.png" alt="Ocean Datacores Technologies" class="nav-logo-img">
+                <span class="nav-logo-text">OCEAN<span>Datacores Technologies</span></span>
+            </a>
+
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link active">Services</a></li>
+                <li><a href="news.html" class="nav-link">News</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+                <li><a href="contact.html" class="btn btn-primary btn-sm">Get Started</a></li>
+            </ul>
+
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <span class="breadcrumb-current">Services</span>
+            </div>
+            <h1>Our Services</h1>
+            <p>Comprehensive technology solutions tailored to drive your business forward with data, AI, and modern
+                software engineering.</p>
+        </div>
+    </header>
+
+    <!-- Services Overview -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-label">What We Offer</span>
+                <h2>End-to-End Technology Solutions</h2>
+                <p>From data infrastructure to AI-powered applications, we deliver complete solutions that transform how
+                    you operate and compete.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card animate-on-scroll delay-1">
+                    <div class="service-icon">📊</div>
+                    <h3>Data Engineering</h3>
+                    <p>Build scalable data infrastructure that turns raw data into strategic assets.</p>
+                    <div class="service-features">
+                        <div class="service-feature">ETL/ELT Pipelines</div>
+                        <div class="service-feature">Data Warehousing</div>
+                        <div class="service-feature">Real-time Processing</div>
+                    </div>
+                </div>
+
+                <div class="service-card animate-on-scroll delay-2">
+                    <div class="service-icon">🤖</div>
+                    <h3>Artificial Intelligence</h3>
+                    <p>Leverage cutting-edge AI to automate, predict, and innovate.</p>
+                    <div class="service-features">
+                        <div class="service-feature">Machine Learning</div>
+                        <div class="service-feature">NLP Solutions</div>
+                        <div class="service-feature">Computer Vision</div>
+                    </div>
+                </div>
+
+                <div class="service-card animate-on-scroll delay-3">
+                    <div class="service-icon">💻</div>
+                    <h3>Software Development</h3>
+                    <p>Custom software solutions built with modern architectures and best practices.</p>
+                    <div class="service-features">
+                        <div class="service-feature">Web Applications</div>
+                        <div class="service-feature">Mobile Apps</div>
+                        <div class="service-feature">Enterprise Systems</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Services -->
+    <section class="section section-gray">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-label">In Detail</span>
+                <h2>Our Core Service Offerings</h2>
+            </div>
+
+            <!-- Data Engineering -->
+            <div class="service-detail animate-on-scroll">
+                <div class="service-detail-content">
+                    <h3>🔄 Data Engineering</h3>
+                    <p>We design and build robust data infrastructure that enables organizations to collect, store,
+                        process, and analyze massive volumes of data efficiently. Our data engineering solutions form
+                        the backbone of data-driven decision making.</p>
+                    <div class="service-features">
+                        <div class="service-feature">ETL/ELT Pipeline Development & Orchestration</div>
+                        <div class="service-feature">Data Warehouse & Data Lake Architecture</div>
+                        <div class="service-feature">Real-time & Streaming Data Processing</div>
+                        <div class="service-feature">Data Quality & Governance Frameworks</div>
+                        <div class="service-feature">Cloud Data Platform Implementation</div>
+                        <div class="service-feature">Data Migration & Modernization</div>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Apache Spark</span>
+                        <span class="tech-tag">Kafka</span>
+                        <span class="tech-tag">Airflow</span>
+                        <span class="tech-tag">Snowflake</span>
+                        <span class="tech-tag">Databricks</span>
+                        <span class="tech-tag">AWS/Azure/GCP</span>
+                    </div>
+                </div>
+                <div class="service-detail-visual">
+                    📊
+                </div>
+            </div>
+
+            <!-- Artificial Intelligence -->
+            <div class="service-detail animate-on-scroll">
+                <div class="service-detail-content">
+                    <h3>🧠 Artificial Intelligence</h3>
+                    <p>Harness the transformative power of AI and machine learning to automate complex processes,
+                        uncover hidden insights, and create intelligent systems that learn and adapt. We build AI
+                        solutions that deliver measurable business value.</p>
+                    <div class="service-features">
+                        <div class="service-feature">Custom Machine Learning Model Development</div>
+                        <div class="service-feature">Natural Language Processing (NLP) Solutions</div>
+                        <div class="service-feature">Computer Vision & Image Recognition</div>
+                        <div class="service-feature">Predictive Analytics & Forecasting</div>
+                        <div class="service-feature">Recommendation Systems</div>
+                        <div class="service-feature">MLOps & Model Deployment</div>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-tag">TensorFlow</span>
+                        <span class="tech-tag">PyTorch</span>
+                        <span class="tech-tag">Scikit-learn</span>
+                        <span class="tech-tag">OpenAI</span>
+                        <span class="tech-tag">Hugging Face</span>
+                        <span class="tech-tag">MLflow</span>
+                    </div>
+                </div>
+                <div class="service-detail-visual">
+                    🤖
+                </div>
+            </div>
+
+            <!-- Software Development -->
+            <div class="service-detail animate-on-scroll">
+                <div class="service-detail-content">
+                    <h3>💻 Software Development</h3>
+                    <p>End-to-end custom software development services that bring your ideas to life. We build scalable,
+                        secure, and maintainable applications using modern technologies and development practices.</p>
+                    <div class="service-features">
+                        <div class="service-feature">Full-Stack Web Application Development</div>
+                        <div class="service-feature">Mobile Application Development</div>
+                        <div class="service-feature">Enterprise Software Solutions</div>
+                        <div class="service-feature">API Design & Development</div>
+                        <div class="service-feature">Microservices Architecture</div>
+                        <div class="service-feature">Cloud-Native Development</div>
+                    </div>
+                    <div class="tech-stack">
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">Kubernetes</span>
+                        <span class="tech-tag">Docker</span>
+                    </div>
+                </div>
+                <div class="service-detail-visual">
+                    ⚙️
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Process -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-label">How We Work</span>
+                <h2>Our Engagement Process</h2>
+                <p>A structured yet flexible approach that ensures successful project delivery.</p>
+            </div>
+
+            <div class="process-steps animate-on-scroll">
+                <div class="process-step">
+                    <div class="process-number">1</div>
+                    <h4>Discovery</h4>
+                    <p>Understanding your business needs, challenges, and goals through in-depth consultation.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">2</div>
+                    <h4>Design</h4>
+                    <p>Creating architecture, technical specifications, and project roadmap.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">3</div>
+                    <h4>Develop</h4>
+                    <p>Agile development with regular sprints, demos, and continuous feedback integration.</p>
+                </div>
+
+                <div class="process-step">
+                    <div class="process-number">4</div>
+                    <h4>Deploy</h4>
+                    <p>Seamless deployment, testing, and ongoing support for sustainable success.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content animate-on-scroll">
+                <h2>Let's Build Something Great Together</h2>
+                <p>Ready to start your next project? Contact us to discuss how we can help.</p>
+                <a href="contact.html" class="btn btn-secondary btn-lg">Get a Free Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="assets/images/logo.png" alt="Ocean Datacores Technologies" class="footer-logo-img">
+                    </div>
+                    <p>Empowering businesses through innovative technology solutions in Data Engineering, AI, and
+                        Software Development.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+                        <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+                        <a href="#" class="social-link" aria-label="GitHub">⌘</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="index.html" class="footer-link">Home</a>
+                        <a href="about.html" class="footer-link">About Us</a>
+                        <a href="services.html" class="footer-link">Services</a>
+                        <a href="news.html" class="footer-link">News</a>
+                        <a href="contact.html" class="footer-link">Contact</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <div class="footer-links">
+                        <a href="services.html" class="footer-link">Data Engineering</a>
+                        <a href="services.html" class="footer-link">Artificial Intelligence</a>
+                        <a href="services.html" class="footer-link">Software Development</a>
+                        <a href="services.html" class="footer-link">Cloud Solutions</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <div class="footer-links">
+                        <span class="footer-link">📧 info@oceansystems.in</span>
+                        <span class="footer-link">📞 +91 9172876054</span>
+                        <span class="footer-link">📍 Office 145, Golden City Centre, Near Prozone Mall, Chhatrapati
+                            Sambhajinagar</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    © 2025 Ocean Datacores Technologies Private Limited. All rights reserved.
+                </div>
+                <div class="footer-legal">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>
