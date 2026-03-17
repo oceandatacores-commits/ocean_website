@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
     <!-- Styles -->
@@ -30,13 +30,14 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: var(--space-12);
-            align-items: center;
-            padding: var(--space-12) 0;
-            border-bottom: 1px solid var(--neutral-200);
+            align-items: stretch;
+            padding: var(--space-10);
+            border-bottom: none;
+            margin-bottom: var(--space-8);
         }
 
         .service-detail:last-child {
-            border-bottom: none;
+            margin-bottom: 0;
         }
 
         .service-detail:nth-child(even) {
@@ -48,6 +49,9 @@
         }
 
         .service-detail-content h3 {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
             font-size: var(--text-3xl);
             margin-bottom: var(--space-4);
             color: var(--primary-800);
@@ -65,8 +69,54 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 100px;
+            padding: var(--space-8);
             box-shadow: var(--shadow-xl);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .service-detail-visual::after {
+            content: '';
+            position: absolute;
+            inset: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: calc(var(--radius-2xl) - 8px);
+        }
+
+        .service-visual-icon {
+            width: min(240px, 70%);
+            height: auto;
+            color: white;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 16px 40px rgba(6, 35, 61, 0.22));
+        }
+
+        .service-heading-icon {
+            width: 54px;
+            height: 54px;
+            flex-shrink: 0;
+            border-radius: 18px;
+            padding: 12px;
+            background: linear-gradient(180deg, rgba(237, 249, 251, 0.95) 0%, rgba(215, 244, 246, 0.95) 100%);
+            border: 1px solid rgba(67, 190, 225, 0.18);
+            color: var(--primary-800);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        }
+
+        .service-card .service-icon {
+            padding: 16px;
+        }
+
+        .service-card .service-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .service-detail-content,
+        .service-detail-visual {
+            min-height: 100%;
         }
 
         .tech-stack {
@@ -137,6 +187,8 @@
         @media (max-width: 991px) {
             .service-detail {
                 grid-template-columns: 1fr;
+                gap: var(--space-8);
+                padding: var(--space-8);
             }
 
             .service-detail:nth-child(even) {
@@ -153,6 +205,14 @@
         }
 
         @media (max-width: 576px) {
+            .service-detail {
+                padding: var(--space-6);
+            }
+
+            .service-detail-content h3 {
+                align-items: flex-start;
+            }
+
             .process-steps {
                 grid-template-columns: 1fr;
             }
@@ -216,7 +276,17 @@
 
             <div class="services-grid">
                 <div class="service-card animate-on-scroll delay-1">
-                    <div class="service-icon">📊</div>
+                    <div class="service-icon" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="10" y="12" width="44" height="40" rx="10" stroke="currentColor" stroke-width="3.2" />
+                            <path d="M18 42L27 32L34 37L46 22" stroke="currentColor" stroke-width="3.2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <circle cx="18" cy="42" r="2.8" fill="currentColor" />
+                            <circle cx="27" cy="32" r="2.8" fill="currentColor" />
+                            <circle cx="34" cy="37" r="2.8" fill="currentColor" />
+                            <circle cx="46" cy="22" r="2.8" fill="currentColor" />
+                        </svg>
+                    </div>
                     <h3>Data Engineering</h3>
                     <p>Build scalable data infrastructure that turns raw data into strategic assets.</p>
                     <div class="service-features">
@@ -227,7 +297,20 @@
                 </div>
 
                 <div class="service-card animate-on-scroll delay-2">
-                    <div class="service-icon">🤖</div>
+                    <div class="service-icon" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="16" y="16" width="32" height="26" rx="9" stroke="currentColor" stroke-width="3.2" />
+                            <path d="M32 10V16" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+                            <circle cx="25" cy="29" r="3" fill="currentColor" />
+                            <circle cx="39" cy="29" r="3" fill="currentColor" />
+                            <path d="M25 38C27.7 40.2 30.1 41 32 41C33.9 41 36.3 40.2 39 38" stroke="currentColor"
+                                stroke-width="3.2" stroke-linecap="round" />
+                            <path d="M20 48V54" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+                            <path d="M44 48V54" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+                            <path d="M12 30H16" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+                            <path d="M48 30H52" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+                        </svg>
+                    </div>
                     <h3>Artificial Intelligence</h3>
                     <p>Leverage cutting-edge AI to automate, predict, and innovate.</p>
                     <div class="service-features">
@@ -238,7 +321,18 @@
                 </div>
 
                 <div class="service-card animate-on-scroll delay-3">
-                    <div class="service-icon">💻</div>
+                    <div class="service-icon" aria-hidden="true">
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="10" y="14" width="44" height="28" rx="7" stroke="currentColor" stroke-width="3.2" />
+                            <path d="M24 50H40" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+                            <path d="M20 42L16 50H48L44 42" stroke="currentColor" stroke-width="3.2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M26 24L22 28L26 32" stroke="currentColor" stroke-width="3.2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M38 24L42 28L38 32" stroke="currentColor" stroke-width="3.2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
                     <h3>Software Development</h3>
                     <p>Custom software solutions built with modern architectures and best practices.</p>
                     <div class="service-features">
@@ -262,7 +356,17 @@
             <!-- Data Engineering -->
             <div class="service-detail animate-on-scroll">
                 <div class="service-detail-content">
-                    <h3>🔄 Data Engineering</h3>
+                    <h3>
+                        <svg class="service-heading-icon" viewBox="0 0 64 64" fill="none"
+                            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <ellipse cx="32" cy="18" rx="16" ry="7" stroke="currentColor" stroke-width="3.2" />
+                            <path d="M16 18V34C16 37.9 23.2 41 32 41C40.8 41 48 37.9 48 34V18" stroke="currentColor"
+                                stroke-width="3.2" />
+                            <path d="M16 34V46C16 49.9 23.2 53 32 53C40.8 53 48 49.9 48 46V34" stroke="currentColor"
+                                stroke-width="3.2" />
+                        </svg>
+                        <span>Data Engineering</span>
+                    </h3>
                     <p>We design and build robust data infrastructure that enables organizations to collect, store,
                         process, and analyze massive volumes of data efficiently. Our data engineering solutions form
                         the backbone of data-driven decision making.</p>
@@ -283,15 +387,36 @@
                         <span class="tech-tag">AWS/Azure/GCP</span>
                     </div>
                 </div>
-                <div class="service-detail-visual">
-                    📊
+                <div class="service-detail-visual" aria-hidden="true">
+                    <svg class="service-visual-icon" viewBox="0 0 240 240" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <rect x="40" y="48" width="160" height="128" rx="28" fill="rgba(255,255,255,0.14)"
+                            stroke="white" stroke-width="4" />
+                        <path d="M72 148L104 116L128 132L168 88" stroke="white" stroke-width="10"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <circle cx="72" cy="148" r="8" fill="white" />
+                        <circle cx="104" cy="116" r="8" fill="white" />
+                        <circle cx="128" cy="132" r="8" fill="white" />
+                        <circle cx="168" cy="88" r="8" fill="white" />
+                    </svg>
                 </div>
             </div>
 
             <!-- Artificial Intelligence -->
             <div class="service-detail animate-on-scroll">
                 <div class="service-detail-content">
-                    <h3>🧠 Artificial Intelligence</h3>
+                    <h3>
+                        <svg class="service-heading-icon" viewBox="0 0 64 64" fill="none"
+                            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path
+                                d="M24 18C24 12.5 28.5 8 34 8C39.5 8 44 12.5 44 18C47.5 19.7 50 23.2 50 27.5C50 31.6 47.8 35.1 44.6 37C44.8 37.8 45 38.6 45 39.5C45 45.3 40.3 50 34.5 50H29.5C22.6 50 17 44.4 17 37.5C17 33.6 18.8 30.1 21.7 27.8C21.3 26.8 21 25.7 21 24.5C21 21.5 22.2 18.8 24 18Z"
+                                stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" />
+                            <path d="M28 26H36" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+                            <path d="M28 34H40" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+                            <path d="M29 42H37" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+                        </svg>
+                        <span>Artificial Intelligence</span>
+                    </h3>
                     <p>Harness the transformative power of AI and machine learning to automate complex processes,
                         uncover hidden insights, and create intelligent systems that learn and adapt. We build AI
                         solutions that deliver measurable business value.</p>
@@ -312,15 +437,42 @@
                         <span class="tech-tag">MLflow</span>
                     </div>
                 </div>
-                <div class="service-detail-visual">
-                    🤖
+                <div class="service-detail-visual" aria-hidden="true">
+                    <svg class="service-visual-icon" viewBox="0 0 240 240" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <rect x="64" y="62" width="112" height="96" rx="28" fill="rgba(255,255,255,0.14)"
+                            stroke="white" stroke-width="4" />
+                        <path d="M120 42V62" stroke="white" stroke-width="8" stroke-linecap="round" />
+                        <circle cx="98" cy="108" r="10" fill="white" />
+                        <circle cx="142" cy="108" r="10" fill="white" />
+                        <path d="M96 136C103 142.667 111 146 120 146C129 146 137 142.667 144 136" stroke="white"
+                            stroke-width="8" stroke-linecap="round" />
+                        <path d="M74 105H64" stroke="white" stroke-width="8" stroke-linecap="round" />
+                        <path d="M176 105H166" stroke="white" stroke-width="8" stroke-linecap="round" />
+                        <path d="M86 166V186" stroke="white" stroke-width="8" stroke-linecap="round" />
+                        <path d="M154 166V186" stroke="white" stroke-width="8" stroke-linecap="round" />
+                    </svg>
                 </div>
             </div>
 
             <!-- Software Development -->
             <div class="service-detail animate-on-scroll">
                 <div class="service-detail-content">
-                    <h3>💻 Software Development</h3>
+                    <h3>
+                        <svg class="service-heading-icon" viewBox="0 0 64 64" fill="none"
+                            xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <rect x="10" y="14" width="44" height="28" rx="7" stroke="currentColor"
+                                stroke-width="3.2" />
+                            <path d="M24 50H40" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+                            <path d="M20 42L16 50H48L44 42" stroke="currentColor" stroke-width="3.2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M26 24L22 28L26 32" stroke="currentColor" stroke-width="3.2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M38 24L42 28L38 32" stroke="currentColor" stroke-width="3.2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>Software Development</span>
+                    </h3>
                     <p>End-to-end custom software development services that bring your ideas to life. We build scalable,
                         secure, and maintainable applications using modern technologies and development practices.</p>
                     <div class="service-features">
@@ -340,8 +492,19 @@
                         <span class="tech-tag">Docker</span>
                     </div>
                 </div>
-                <div class="service-detail-visual">
-                    ⚙️
+                <div class="service-detail-visual" aria-hidden="true">
+                    <svg class="service-visual-icon" viewBox="0 0 240 240" fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <rect x="46" y="58" width="148" height="96" rx="20" fill="rgba(255,255,255,0.14)"
+                            stroke="white" stroke-width="4" />
+                        <path d="M92 188H148" stroke="white" stroke-width="8" stroke-linecap="round" />
+                        <path d="M78 154L68 188H172L162 154" stroke="white" stroke-width="8" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M102 96L84 112L102 128" stroke="white" stroke-width="10" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M138 96L156 112L138 128" stroke="white" stroke-width="10" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
                 </div>
             </div>
         </div>
