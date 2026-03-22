@@ -15,11 +15,8 @@ exports.handler = async (event, context) => {
     // but for simplicity and reliability in this environment, we'll assume the user might want a robust solution.
     // However, fetch-based REST call is cleaner for a single serverless function.
 
-    // Netlify's Supabase integration sets SUPABASE_DATABASE_URL (postgres connection string)
-    // Derive the REST API URL from it
-    const dbUrl = process.env.SUPABASE_DATABASE_URL || '';
-    const projectRef = dbUrl.match(/db\.([^.]+)\.supabase\.co/)?.[1];
-    const supabaseUrl = projectRef ? `https://${projectRef}.supabase.co` : process.env.SUPABASE_URL;
+    // Netlify's Supabase integration sets SUPABASE_DATABASE_URL as the project REST URL
+    const supabaseUrl = process.env.SUPABASE_DATABASE_URL;
     const supabaseKey = process.env.SUPABASE_ANON_KEY;
 
     const supabaseResponse = await fetch(`${supabaseUrl}/rest/v1/consultations`, {
