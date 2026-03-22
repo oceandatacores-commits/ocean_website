@@ -1,99 +1,160 @@
 const nodemailer = require('nodemailer');
 
 exports.handler = async (event, context) => {
+  // CORS headers
+  const headers = {
+    'Access-Control-Allow-Origin': '*',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  };
+
+  // Handle preflight
+  if (event.httpMethod === 'OPTIONS') {
+    return { statusCode: 204, headers, body: '' };
+  }
+
   // Only allow POST requests
   if (event.httpMethod !== 'POST') {
-    return { statusCode: 405, body: 'Method Not Allowed' };
+    return { statusCode: 405, headers, body: 'Method Not Allowed' };
   }
 
   try {
     const data = JSON.parse(event.body);
     const { name, email, phone, company, subject, message } = data;
 
-    // 1. Store in Supabase
-    // We use the REST API directly to avoid pulling in the whole @supabase/supabase-js SDK if possible,
-    // but for simplicity and reliability in this environment, we'll assume the user might want a robust solution.
-    // However, fetch-based REST call is cleaner for a single serverless function.
-
-    // Netlify's Supabase integration sets SUPABASE_DATABASE_URL as the project REST URL
+    // --- 1. Store in Supabase ---
+    let supabaseSuccess = false;
     const supabaseUrl = process.env.SUPABASE_DATABASE_URL;
     const supabaseKey = process.env.SUPABASE_ANON_KEY;
 
-    const supabaseResponse = await fetch(`${supabaseUrl}/rest/v1/consultations`, {
-      method: 'POST',
-      headers: {
-        'apikey': supabaseKey,
-        'Authorization': `Bearer ${supabaseKey}`,
-        'Content-Type': 'application/json',
-        'Prefer': 'return=minimal'
-      },
-      body: JSON.stringify({
-        name,
-        email,
-        phone,
-        company,
-        subject,
-        message
-      })
-    });
+    if (supabaseUrl && supabaseKey) {
+      try {
+        const supabaseResponse = await fetch(`${supabaseUrl}/rest/v1/consultations`, {
+          method: 'POST',
+          headers: {
+            'apikey': supabaseKey,
+            'Authorization': `Bearer ${supabaseKey}`,
+            'Content-Type': 'application/json',
+            'Prefer': 'return=minimal'
+          },
+          body: JSON.stringify({ name, email, phone, company, subject, message })
+        });
 
-    if (!supabaseResponse.ok) {
-      const errorText = await supabaseResponse.text();
-      console.error('Supabase error:', errorText);
-      throw new Error('Failed to store data in Supabase');
+        if (!supabaseResponse.ok) {
+          const errorText = await supabaseResponse.text();
+          console.error('Supabase error:', errorText);
+        } else {
+          supabaseSuccess = true;
+        }
+      } catch (dbError) {
+        console.error('Supabase connection error:', dbError.message);
+      }
+    } else {
+      console.warn('Supabase not configured: SUPABASE_DATABASE_URL or SUPABASE_ANON_KEY missing');
     }
 
-    // 2. Send Email via GoDaddy SMTP
-    const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: parseInt(process.env.SMTP_PORT || '465'),
-      secure: process.env.SMTP_PORT === '465', // true for 465, false for other ports
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
-      },
-    });
+    // --- 2. Send Email via SMTP ---
+    let emailSuccess = false;
+    const smtpHost = process.env.SMTP_HOST;
+    const smtpPort = parseInt(process.env.SMTP_PORT || '465', 10);
+    const smtpUser = process.env.SMTP_USER;
+    const smtpPass = process.env.SMTP_PASS;
+    const notificationEmail = process.env.NOTIFICATION_EMAIL;
 
-    const mailOptions = {
-      from: process.env.SMTP_USER,
-      to: process.env.NOTIFICATION_EMAIL,
-      subject: `New Consultation Request: ${subject}`,
-      text: `
-        New consultation request received:
+    if (!smtpHost || !smtpUser || !smtpPass || !notificationEmail) {
+      console.error('Email not configured. Missing env vars:', {
+        SMTP_HOST: !!smtpHost,
+        SMTP_USER: !!smtpUser,
+        SMTP_PASS: !!smtpPass,
+        NOTIFICATION_EMAIL: !!notificationEmail,
+      });
+    } else {
+      try {
+        const transporter = nodemailer.createTransport({
+          host: smtpHost,
+          port: smtpPort,
+          secure: smtpPort === 465,
+          auth: {
+            user: smtpUser,
+            pass: smtpPass,
+          },
+          connectionTimeout: 10000,
+          greetingTimeout: 10000,
+          socketTimeout: 15000,
+        });
 
-        Name: ${name}
-        Email: ${email}
-        Phone: ${phone || 'N/A'}
-        Company: ${company || 'N/A'}
-        Subject: ${subject}
+        const mailOptions = {
+          from: smtpUser,
+          to: notificationEmail,
+          subject: `New Consultation Request: ${subject}`,
+          text: `
+New consultation request received:
 
-        Message:
-        ${message}
-      `,
-      html: `
-        <h3>New Consultation Request</h3>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Phone:</strong> ${phone || 'N/A'}</p>
-        <p><strong>Company:</strong> ${company || 'N/A'}</p>
-        <p><strong>Subject:</strong> ${subject}</p>
-        <br>
-        <p><strong>Message:</strong></p>
-        <p>${message.replace(/\n/g, '<br>')}</p>
-      `,
-    };
+Name: ${name}
+Email: ${email}
+Phone: ${phone || 'N/A'}
+Company: ${company || 'N/A'}
+Subject: ${subject}
 
-    await transporter.sendMail(mailOptions);
+Message:
+${message}
+          `,
+          html: `
+<h3>New Consultation Request</h3>
+<p><strong>Name:</strong> ${name}</p>
+<p><strong>Email:</strong> ${email}</p>
+<p><strong>Phone:</strong> ${phone || 'N/A'}</p>
+<p><strong>Company:</strong> ${company || 'N/A'}</p>
+<p><strong>Subject:</strong> ${subject}</p>
+<br>
+<p><strong>Message:</strong></p>
+<p>${message.replace(/\n/g, '<br>')}</p>
+          `,
+        };
 
+        await transporter.sendMail(mailOptions);
+        emailSuccess = true;
+      } catch (emailError) {
+        console.error('Email sending error:', emailError.message);
+      }
+    }
+
+    // Return success if at least the data was stored
+    if (supabaseSuccess) {
+      return {
+        statusCode: 200,
+        headers,
+        body: JSON.stringify({
+          message: 'Success',
+          emailSent: emailSuccess,
+        }),
+      };
+    }
+
+    // If both failed, return an error
+    if (!supabaseSuccess && !emailSuccess) {
+      return {
+        statusCode: 500,
+        headers,
+        body: JSON.stringify({ error: 'Failed to process your request. Please try again later.' }),
+      };
+    }
+
+    // Email sent but Supabase failed - still consider it a success from user perspective
     return {
       statusCode: 200,
-      body: JSON.stringify({ message: 'Success' }),
+      headers,
+      body: JSON.stringify({
+        message: 'Success',
+        emailSent: emailSuccess,
+      }),
     };
   } catch (error) {
     console.error('Function error:', error);
     return {
       statusCode: 500,
-      body: JSON.stringify({ error: error.message }),
+      headers,
+      body: JSON.stringify({ error: 'Failed to process your request. Please try again later.' }),
     };
   }
 };
