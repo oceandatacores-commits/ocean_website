@@ -135,10 +135,11 @@ function initSmoothScroll() {
 
 function initContactForm() {
     const contactForm = document.getElementById('contact-form');
+    const submitBtn = contactForm?.querySelector('button[type="submit"]');
 
     if (!contactForm) return;
 
-    contactForm.addEventListener('submit', function (e) {
+    contactForm.addEventListener('submit', async function (e) {
         e.preventDefault();
 
         // Get form data
@@ -168,9 +169,44 @@ function initContactForm() {
         }
 
         if (isValid) {
-            // Show success message
-            showNotification('Thank you for your message! We will get back to you soon.', 'success');
-            contactForm.reset();
+            // Show loading state
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner"></span> Sending...';
+
+            try {
+                const response = await fetch('/.netlify/functions/submit-consultation', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data),
+                });
+
+                if (response.ok) {
+                    // Show success message
+                    const formContainer = document.getElementById('contact-form-container');
+                    const formSuccess = document.getElementById('form-success');
+                    
+                    if (formContainer && formSuccess) {
+                        contactForm.style.display = 'none';
+                        formSuccess.classList.add('show');
+                    } else {
+                        showNotification('Thank you for your message! We will get back to you soon.', 'success');
+                        contactForm.reset();
+                    }
+                } else {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || 'Failed to send message');
+                }
+            } catch (error) {
+                console.error('Submission error:', error);
+                showNotification(error.message || 'Something went wrong. Please try again later.', 'error');
+            } finally {
+                // Restore button state
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+            }
         } else {
             showNotification('Please fill in all required fields correctly.', 'error');
         }
@@ -265,6 +301,19 @@ style.textContent = `
     cursor: pointer;
     padding: 0;
     line-height: 1;
+  .spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 0.8s linear infinite;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
   }
 `;
 document.head.appendChild(style);
